@@ -1,8 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { redis } from "@/lib/redis";
 import { getClientIp } from "./clientIp";
-
-const redis = Redis.fromEnv();
 
 const perIpLimiter = new Ratelimit({
   redis,
