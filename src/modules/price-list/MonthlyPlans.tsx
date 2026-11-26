@@ -1,32 +1,50 @@
-import Item from "./Item";
-import { MONTHLY_PLANS } from "./plans";
+import { formatAmount } from "./formatPrice";
+import PlanCard from "./PlanCard";
+import { EXTRA_DOCUMENT_PRICE, MONTHLY_PLANS } from "./plans";
+
+const NOTES = [
+  {
+    label: "Doklad nad rámec sjednaného paušálu",
+    value: `${formatAmount(EXTRA_DOCUMENT_PRICE)} Kč`,
+  },
+  {
+    label: "Větší společnosti, e-shopy a kryptoměny",
+    value: "individuální cena",
+  },
+];
 
 export default function MonthlyPlans() {
   return (
     <>
       <h3
         data-reveal="self"
-        className="font-medium text-2xl text-left text-teal mb-8"
+        className="mb-8 text-left text-2xl font-medium text-teal"
       >
         Měsíční paušály
       </h3>
 
-      <ul
-        data-reveal="children"
-        className="grid grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))] gap-6"
-      >
+      <ul data-reveal="children" className="grid gap-6 md:grid-cols-2">
         {MONTHLY_PLANS.map((plan) => (
-          <Item key={plan.title} {...plan} />
+          <PlanCard key={plan.title} {...plan} />
         ))}
       </ul>
 
-      <p
+      <ul
         data-reveal="self"
-        className="mx-auto mt-10 w-fit rounded-md bg-teal/10 px-5 py-3 text-charcoal">
-        <span className="font-semibold">* Překročíte občas limit?</span> Každý
-        další doklad nad rámec paušálu je za{" "}
-        <span className="font-semibold text-teal">35 Kč</span>.
-      </p>
+        className="mt-6 flex flex-col gap-x-8 gap-y-2 rounded-md bg-teal/10 px-5 py-3 text-left text-charcoal md:flex-row md:flex-wrap md:justify-center"
+      >
+        {NOTES.map(({ label, value }) => (
+          <li
+            key={label}
+            className="flex items-start gap-2.5 before:mt-2.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-teal"
+          >
+            <span>
+              {label}:{" "}
+              <strong className="font-semibold text-teal">{value}</strong>
+            </span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

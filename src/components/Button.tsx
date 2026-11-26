@@ -8,7 +8,7 @@ import {
   ReactNode,
 } from "react";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant = "primary" | "secondary" | "inverse";
 
 interface ButtonBaseProps {
   children: ReactNode;
@@ -46,6 +46,8 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
     "bg-lapis text-ghost-white hover:bg-[color-mix(in_oklab,var(--color-lapis),black_10%)] active:bg-[color-mix(in_oklab,var(--color-lapis),black_15%)] focus:outline-lapis",
   secondary:
     "bg-teal/10 text-teal hover:bg-teal/20 active:bg-teal/25 focus:outline-teal",
+  inverse:
+    "bg-white text-teal hover:bg-white/90 active:bg-white/80 focus:outline-white",
 };
 
 const STACKED_LABEL_STYLE =

@@ -1,18 +1,20 @@
 import { ComponentType, SVGProps } from "react";
+import Bitcoin from "@/components/icons/Bitcoin";
 import Calculator from "@/components/icons/Calculator";
 import Car from "@/components/icons/Car";
 import Chart from "@/components/icons/Chart";
-import File from "@/components/icons/File";
 import People from "@/components/icons/People";
+import Percentage from "@/components/icons/Percentage";
 import Phone from "@/components/icons/Phone";
 import Wrench from "@/components/icons/Wrench";
 
 export type Rate = {
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
   label: string;
-  price: number | [number, number];
+  detail?: string;
+  price: number | [number, number] | string;
+  isStartingPrice?: boolean;
   unit?: string;
-  note?: string;
 };
 
 export type RateGroup = {
@@ -22,51 +24,62 @@ export type RateGroup = {
 
 export const RATE_GROUPS: RateGroup[] = [
   {
-    title: "Jednorázové úkony a přiznání",
+    title: "Daňové služby",
     rates: [
       {
-        Icon: File,
-        label: "Daňové přiznání OSVČ (neplátce, paušál)",
+        Icon: Percentage,
+        label: "Daňové přiznání fyzické osoby",
+        detail: "výdaje procentem z příjmů",
         price: 2000,
       },
       {
         Icon: Calculator,
-        label: "Daňové přiznání OSVČ (daňová evidence)",
-        price: 4000,
+        label: "Daňové přiznání fyzické osoby",
+        detail: "z daňové evidence",
+        price: 3500,
+        isStartingPrice: true,
       },
       {
         Icon: Chart,
-        label: "Závěrka a přiznání PO (s.r.o.)",
+        label: "Účetní závěrka a přiznání právnické osoby",
+        detail: "podle rozsahu a složitosti",
         price: [6000, 15000],
-        note: "(dle složitosti)",
       },
       {
         Icon: Car,
-        label: "Silniční daň / Daň z nemovitých věcí",
+        label: "Silniční daň / daň z nemovitých věcí",
+        detail: "daňové přiznání",
         price: 1000,
+        isStartingPrice: true,
       },
     ],
   },
   {
-    title: "Hodinové sazby a ostatní služby",
+    title: "Konzultace a ostatní služby",
     rates: [
       {
-        Icon: People,
-        label: "Zpracování mezd",
-        price: [400, 600],
-        unit: "zaměstnanec",
-      },
-      {
         Icon: Phone,
-        label: "Běžná konzultace a komunikace s úřady",
+        label: "Účetní konzultace",
+        detail: "včetně komunikace s úřady",
         price: 700,
-        unit: "hodina",
+        unit: "hod.",
       },
       {
         Icon: Wrench,
-        label: "Rekonstrukce účetnictví (oprava chyb)",
+        label: "Rekonstrukce účetnictví",
+        detail: "oprava chyb z minulých období",
         price: [800, 1200],
-        unit: "hodina",
+        unit: "hod.",
+      },
+      {
+        Icon: Bitcoin,
+        label: "Účtování kryptoměn",
+        price: "individuální cena",
+      },
+      {
+        Icon: People,
+        label: "Mzdy a personalistika",
+        price: "pouze po dohodě",
       },
     ],
   },

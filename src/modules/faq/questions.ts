@@ -7,7 +7,7 @@ export const QUESTIONS: Question[] = [
   {
     question: "Kolik stojí vedení účetnictví?",
     answer:
-      "Cena závisí hlavně na počtu dokladů, na tom, zda jste plátce DPH, a na rozsahu mzdové agendy. Vedení daňové evidence pro OSVČ, která není plátcem DPH, začíná na 2 000 Kč měsíčně. Účetnictví menší s.r.o. s plátcovstvím DPH vychází zhruba na 6 000 Kč měsíčně. Přesnou cenu Vám ráda spočítám po krátké nezávazné konzultaci.",
+      "Cena závisí hlavně na počtu dokladů, na tom, zda jste plátce DPH, a na rozsahu mzdové agendy. Vedení daňové evidence pro OSVČ, která není plátcem DPH, začíná na 1 200 Kč měsíčně. Účetnictví s.r.o. začíná na 2 900 Kč měsíčně, pro plátce DPH na 3 900 Kč měsíčně. Přesnou cenu Vám ráda spočítám po krátké nezávazné konzultaci.",
   },
   {
     question: "Jak probíhá předávání dokladů?",
