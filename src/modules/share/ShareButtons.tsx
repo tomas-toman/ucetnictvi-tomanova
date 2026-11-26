@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { SHARE_TARGETS, ShareTarget } from "./shareTargets";
 
 const BUTTON_STYLE =
-  "flex rounded-full border border-dim-gray/20 bg-white p-2.5 text-lapis shadow-sm transition-colors hover:border-lapis hover:bg-lapis hover:text-white";
+  "flex rounded-full border border-dim-gray/20 bg-white p-2.5 text-lapis shadow-sm transition-colors hover:border-lapis hover:bg-lapis hover:text-white focus:outline-lapis";
 
 const COPIED_DURATION_MS = 2000;
 

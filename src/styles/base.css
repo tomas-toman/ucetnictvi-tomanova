@@ -21,7 +21,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-teal);
+  background: rgba(0, 0, 0, 0.75);
   color: var(--color-ghost-white);
   text-shadow: none;
 }

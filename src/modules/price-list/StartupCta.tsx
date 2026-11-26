@@ -21,7 +21,7 @@ export default function StartupCta() {
         fullWidth="mobile"
         className="shrink-0 justify-center px-6 py-3 font-medium"
       >
-        Kontaktujte mě
+        Domluvit konzultaci
         <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
       </Button>
     </div>
